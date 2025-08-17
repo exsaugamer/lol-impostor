@@ -1,0 +1,14 @@
+{
+  "name": "lol-impostor",
+  "version": "1.0.0",
+  "description": "Juego tipo impostor con campeones de LoL (sin salas, hasta 10 jugadores).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

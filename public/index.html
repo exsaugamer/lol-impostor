@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LoL Impostor (Online)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial,
+          sans-serif;
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        background: #0b0f14;
+        color: #e5e7eb;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+      }
+      .card {
+        background: #121826;
+        border: 1px solid #1f2937;
+        border-radius: 14px;
+        padding: 16px;
+        margin: 12px 0;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      }
+      input,
+      select,
+      button {
+        background: #0f1420;
+        color: #e5e7eb;
+        border: 1px solid #243041;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button.primary {
+        background: #1e40af;
+        border-color: #1e40af;
+      }
+      button.destructive {
+        background: #7f1d1d;
+        border-color: #7f1d1d;
+      }
+      button.ghost {
+        background: transparent;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .muted {
+        color: #94a3b8;
+        font-size: 13px;
+      }
+      .pill {
+        display: inline-block;
+        background: #0b1220;
+        border: 1px solid #1f2a3a;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 13px;
+      }
+      .list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .me {
+        outline: 2px dashed #2563eb;
+        border-radius: 10px;
+        padding: 4px;
+      }
+      .section-title {
+        font-size: 16px;
+        margin: 6px 0 10px;
+        color: #cbd5e1;
+      }
+      .grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      }
+      .badge {
+        font-size: 12px;
+        background: #0a1020;
+        border: 1px solid #22314a;
+        padding: 4px 8px;
+        border-radius: 8px;
+      }
+      .success {
+        color: #86efac;
+      }
+      .warn {
+        color: #fde68a;
+      }
+      .err {
+        color: #fca5a5;
+      }
+      .hr {
+        height: 1px;
+        background: #1f2937;
+        margin: 12px 0;
+        border: 0;
+      }
+      .center {
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>LoL Impostor <span class="pill">beta</span></h1>
+      <p class="muted">
+        Todos entran a este link, ponen su nombre y juegan. El primero que entra
+        es el <strong>Host</strong>.
+      </p>
+
+      <div class="card" id="joinCard">
+        <div class="row">
+          <input id="nameInput" placeholder="Tu nombre" maxlength="20" />
+          <button id="joinBtn" class="primary">Entrar</button>
+        </div>
+        <p class="muted">
+          Máx. 10 jugadores. Consejo: manténgan abierto Discord para decir
+          pistas por voz.
+        </p>
+      </div>
+
+      <div class="card" id="lobbyCard" style="display: none">
+        <div class="row">
+          <div>Fase: <span id="phase" class="badge">lobby</span></div>
+          <div>Host: <span id="hostName" class="badge">-</span></div>
+          <div>Impostores: <span id="impostorCount" class="badge">1</span></div>
+        </div>
+        <div class="hr"></div>
+        <div class="row" id="hostControls" style="display: none">
+          <label
+            >Impostores:
+            <select id="impostorSelect">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+            </select>
+          </label>
+          <button id="startBtn" class="primary">Iniciar partida</button>
+          <button
+            id="beginVotingBtn"
+            class="ghost"
+            title="Úsenlo cuando terminaron de dar pistas por Discord"
+          >
+            Abrir votación
+          </button>
+          <button id="revealBtn" class="ghost">Mostrar resultados</button>
+          <button id="resetBtn" class="destructive">Reiniciar</button>
+        </div>
+
+        <div class="hr"></div>
+        <div class="section-title">Jugadores</div>
+        <div id="players" class="list"></div>
+
+        <div class="hr"></div>
+        <div id="roleBox" style="display: none">
+          <div class="section-title">Tu rol</div>
+          <div
+            id="roleText"
+            class="center"
+            style="font-size: 20px; margin: 10px 0"
+          ></div>
+          <div id="hintText" class="center muted"></div>
+          <p class="muted center">No muestres tu pantalla, obvio 😉</p>
+        </div>
+
+        <div id="votingBox" style="display: none">
+          <div class="hr"></div>
+          <div class="section-title">Votación</div>
+          <div id="voteProgress" class="muted">Esperando votos…</div>
+          <div id="voteTargets" class="grid"></div>
+        </div>
+
+        <div id="resultsBox" style="display: none">
+          <div class="hr"></div>
+          <div class="section-title">Resultados</div>
+          <div id="results"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+  </body>
+</html>
